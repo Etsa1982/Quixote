@@ -268,7 +268,7 @@
 				'aboutus',
 				'softwareinfo',
 				'timothyjaeryangbaek',
-				'openwebui',
+				'quixote',
 				'release',
 				'updates',
 				'updateinfo',

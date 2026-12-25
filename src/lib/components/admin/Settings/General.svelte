@@ -141,9 +141,8 @@
 							/>
 
 							<div class="mt-2 text-xs text-gray-400 dark:text-gray-500">
-								<!-- https://docs.openwebui.com/getting-started/advanced-topics/api-endpoints -->
 								<a
-									href="https://docs.openwebui.com/getting-started/advanced-topics/api-endpoints"
+									href="https://github.com/Etsa1982/Quixote#readme"
 									target="_blank"
 									class=" text-gray-300 font-medium underline"
 								>
@@ -180,7 +179,7 @@
 
 				<div class=" w-full justify-between">
 					<div class="flex w-full justify-between">
-						<div class=" self-center text-xs font-medium">{$i18n.t('WebUI URL')}</div>
+						<div class=" self-center text-xs font-medium">{$i18n.t('Quixote URL')}</div>
 					</div>
 
 					<div class="flex mt-2 space-x-2">
@@ -194,7 +193,7 @@
 
 					<div class="mt-2 text-xs text-gray-400 dark:text-gray-500">
 						{$i18n.t(
-							'Enter the public URL of your WebUI. This URL will be used to generate links in the notifications.'
+							'Enter the public URL of Quixote. This URL will be used to generate links in the notifications.'
 						)}
 					</div>
 				</div>

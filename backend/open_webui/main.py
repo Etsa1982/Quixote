@@ -325,17 +325,16 @@ class SPAStaticFiles(StaticFiles):
 
 print(
     rf"""
-  ___                    __        __   _     _   _ ___
- / _ \ _ __   ___ _ __   \ \      / /__| |__ | | | |_ _|
-| | | | '_ \ / _ \ '_ \   \ \ /\ / / _ \ '_ \| | | || |
-| |_| | |_) |  __/ | | |   \ V  V /  __/ |_) | |_| || |
- \___/| .__/ \___|_| |_|    \_/\_/ \___|_.__/ \___/|___|
-      |_|
+  ___        _                _
+ / _ \ _   _(_)_  _____ | |_ ___
+| | | | | | | \ \/ / _ \| __/ _ \
+| |_| | |_| | |>  < (_) | ||  __/
+ \__\_\\__,_|_/_/\_\___/ \__\___|
 
 
-v{VERSION} - building the best open-source AI user interface.
+v{VERSION}
 {f"Commit: {WEBUI_BUILD_HASH}" if WEBUI_BUILD_HASH != "dev-build" else ""}
-https://github.com/open-webui/open-webui
+https://github.com/Etsa1982/Quixote
 """
 )
 
@@ -1064,7 +1063,7 @@ async def get_app_latest_release_version():
         timeout = aiohttp.ClientTimeout(total=1)
         async with aiohttp.ClientSession(timeout=timeout, trust_env=True) as session:
             async with session.get(
-                "https://api.github.com/repos/open-webui/open-webui/releases/latest"
+                "https://api.github.com/repos/Etsa1982/Quixote/releases/latest"
             ) as response:
                 response.raise_for_status()
                 data = await response.json()
@@ -1117,7 +1116,7 @@ async def get_manifest_json():
     return {
         "name": WEBUI_NAME,
         "short_name": WEBUI_NAME,
-        "description": "Open WebUI is an open, extensible, user-friendly interface for AI that adapts to your workflow.",
+        "description": "Quixote is an open, extensible, user-friendly interface for AI.",
         "start_url": "/",
         "display": "standalone",
         "background_color": "#343541",
