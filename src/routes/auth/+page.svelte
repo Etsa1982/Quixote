@@ -117,7 +117,8 @@
 		if (($config?.features.auth_trusted_header ?? false) || $config?.features.auth === false) {
 			await signInHandler();
 		} else {
-			onboarding = $config?.onboarding ?? false;
+			// Quixote: always show the welcome screen to visitors who are not signed in
+			onboarding = true;
 		}
 	});
 </script>
@@ -132,12 +133,17 @@
 	bind:show={onboarding}
 	getStartedHandler={() => {
 		onboarding = false;
-		mode = $config?.features.enable_ldap ? 'ldap' : 'signup';
+		// First run (no accounts yet): create the admin account. Otherwise: sign in.
+		if ($config?.onboarding ?? false) {
+			mode = $config?.features.enable_ldap ? 'ldap' : 'signup';
+		} else if ($config?.features.enable_ldap) {
+			mode = 'ldap';
+		}
 	}}
 />
 
 <div class="w-full h-screen max-h-[100dvh] text-white relative">
-	<div class="w-full h-full absolute top-0 left-0 bg-white dark:bg-black"></div>
+	<div class="w-full h-full absolute top-0 left-0 bg-white dark:bg-gray-900"></div>
 
 	{#if loaded}
 		<div class="fixed m-10 z-50">
@@ -156,7 +162,7 @@
 		<div
 			class="fixed bg-transparent min-h-screen w-full flex justify-center font-primary z-50 text-black dark:text-white"
 		>
-			<div class="w-full sm:max-w-md px-10 min-h-screen flex flex-col text-center">
+			<div class="w-full sm:max-w-md px-4 sm:px-6 min-h-screen flex flex-col text-center">
 				{#if ($config?.features.auth_trusted_header ?? false) || $config?.features.auth === false}
 					<div class=" my-auto pb-10 w-full">
 						<div
@@ -172,7 +178,10 @@
 						</div>
 					</div>
 				{:else}
-					<div class="  my-auto pb-10 w-full dark:text-gray-100">
+					<!-- Quixote: the form is a card in brand tones (paper cream / ink brown) so it stands out from the page -->
+					<div
+						class="my-auto w-full rounded-2xl px-8 py-8 shadow-xl border border-black/10 dark:border-white/10 bg-[#f4e8cf] dark:bg-[#1a1410] dark:text-gray-100"
+					>
 						<form
 							class=" flex flex-col justify-center"
 							on:submit={(e) => {

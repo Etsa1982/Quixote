@@ -52,7 +52,8 @@ class ChromaClient:
     def has_collection(self, collection_name: str) -> bool:
         # Check if the collection exists based on the collection name.
         collections = self.client.list_collections()
-        return collection_name in [collection.name for collection in collections]
+        # chromadb returns Collection objects or plain names depending on the version
+        return collection_name in [getattr(c, "name", c) for c in collections]
 
     def delete_collection(self, collection_name: str):
         # Delete the collection based on the collection name.

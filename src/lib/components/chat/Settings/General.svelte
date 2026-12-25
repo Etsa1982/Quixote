@@ -98,10 +98,10 @@
 		}
 
 		if (themeToApply === 'dark' && !_theme.includes('oled')) {
-			document.documentElement.style.setProperty('--color-gray-800', '#333');
-			document.documentElement.style.setProperty('--color-gray-850', '#262626');
-			document.documentElement.style.setProperty('--color-gray-900', '#171717');
-			document.documentElement.style.setProperty('--color-gray-950', '#0d0d0d');
+			document.documentElement.style.setProperty('--color-gray-800', '#5a4d3f');
+			document.documentElement.style.setProperty('--color-gray-850', '#4b4034');
+			document.documentElement.style.setProperty('--color-gray-900', '#3e352b');
+			document.documentElement.style.setProperty('--color-gray-950', '#332b23');
 		}
 
 		themes
@@ -123,15 +123,15 @@
 					? 'dark'
 					: 'light';
 				console.log('Setting system meta theme color: ' + systemTheme);
-				metaThemeColor.setAttribute('content', systemTheme === 'light' ? '#ffffff' : '#171717');
+				metaThemeColor.setAttribute('content', systemTheme === 'light' ? '#ffffff' : '#3e352b');
 			} else {
 				console.log('Setting meta theme color: ' + _theme);
 				metaThemeColor.setAttribute(
 					'content',
 					_theme === 'dark'
-						? '#171717'
+						? '#3e352b'
 						: _theme === 'oled-dark'
-							? '#000000'
+							? '#1a1410'
 							: _theme === 'her'
 								? '#983724'
 								: '#ffffff'
@@ -146,10 +146,10 @@
 		theme.set(_theme);
 		localStorage.setItem('theme', _theme);
 		if (_theme.includes('oled')) {
-			document.documentElement.style.setProperty('--color-gray-800', '#101010');
-			document.documentElement.style.setProperty('--color-gray-850', '#050505');
-			document.documentElement.style.setProperty('--color-gray-900', '#000000');
-			document.documentElement.style.setProperty('--color-gray-950', '#000000');
+			document.documentElement.style.setProperty('--color-gray-800', '#2a2119');
+			document.documentElement.style.setProperty('--color-gray-850', '#221a14');
+			document.documentElement.style.setProperty('--color-gray-900', '#1a1410');
+			document.documentElement.style.setProperty('--color-gray-950', '#1a1410');
 			document.documentElement.classList.add('dark');
 		}
 		applyTheme(_theme);

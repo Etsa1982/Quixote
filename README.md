@@ -29,6 +29,14 @@ bash start.sh
 
 Then open `http://localhost:8080`. The first account created becomes the administrator.
 
+## Privacy
+
+Quixote does not send your data to third parties.
+
+- The code Quixote is based on had community sharing **enabled by default**. Pressing "Share" sent the **full conversation**, together with the models used, to a third-party website. The same applied to models, prompts, tools, functions and feedback.
+- In Quixote, all sharing goes **only to plazagora.com**, and the shared data is sent to that site alone, never to any other origin.
+- Update checks and help links point only to this repository. The remote lookup of names and logos on a third-party server was removed.
+
 ## License
 
 Quixote is free software, licensed under the **GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)).

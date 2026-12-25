@@ -12,7 +12,7 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
 		/>
-		<meta name="theme-color" content="#171717" />
+		<meta name="theme-color" content="#3e352b" />
 		<meta name="robots" content="noindex,nofollow" />
 		<meta name="description" content="Quixote" />
 		<link
@@ -40,14 +40,14 @@
 
 				if (localStorage.theme === 'system') {
 					document.documentElement.classList.add(prefersDarkTheme ? 'dark' : 'light');
-					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#171717' : '#ffffff');
+					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#3e352b' : '#ffffff');
 				} else if (localStorage.theme === 'oled-dark') {
-					document.documentElement.style.setProperty('--color-gray-800', '#101010');
-					document.documentElement.style.setProperty('--color-gray-850', '#050505');
-					document.documentElement.style.setProperty('--color-gray-900', '#000000');
-					document.documentElement.style.setProperty('--color-gray-950', '#000000');
+					document.documentElement.style.setProperty('--color-gray-800', '#2a2119');
+					document.documentElement.style.setProperty('--color-gray-850', '#221a14');
+					document.documentElement.style.setProperty('--color-gray-900', '#1a1410');
+					document.documentElement.style.setProperty('--color-gray-950', '#1a1410');
 					document.documentElement.classList.add('dark');
-					metaThemeColorTag.setAttribute('content', '#000000');
+					metaThemeColorTag.setAttribute('content', '#1a1410');
 				} else if (localStorage.theme === 'light') {
 					document.documentElement.classList.add('light');
 					metaThemeColorTag.setAttribute('content', '#ffffff');
@@ -57,7 +57,7 @@
 					metaThemeColorTag.setAttribute('content', '#983724');
 				} else {
 					document.documentElement.classList.add('dark');
-					metaThemeColorTag.setAttribute('content', '#171717');
+					metaThemeColorTag.setAttribute('content', '#3e352b');
 				}
 
 				window.matchMedia('(prefers-color-scheme: dark)').addListener((e) => {
@@ -65,7 +65,7 @@
 						if (e.matches) {
 							document.documentElement.classList.add('dark');
 							document.documentElement.classList.remove('light');
-							metaThemeColorTag.setAttribute('content', '#171717');
+							metaThemeColorTag.setAttribute('content', '#3e352b');
 						} else {
 							document.documentElement.classList.add('light');
 							document.documentElement.classList.remove('dark');
@@ -172,11 +172,7 @@
 	}
 
 	html.dark #splash-screen {
-		background: #000;
-	}
-
-	html.dark #splash-screen img {
-		filter: invert(1);
+		background: #1a1410;
 	}
 
 	html.her #splash-screen {
@@ -201,7 +197,6 @@
 
 	html.her #logo-her {
 		display: block;
-		filter: invert(1);
 	}
 
 	html.her #progress-background {

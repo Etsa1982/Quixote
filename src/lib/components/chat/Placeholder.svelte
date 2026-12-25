@@ -38,6 +38,15 @@
 
 	let models = [];
 
+	// Quixote: a random greeting with the user's name, picked each time a new chat opens
+	const greetings = [
+		'Hello, {{name}}!',
+		'Good to see you, {{name}}!',
+		"What's up, {{name}}?",
+		'Nice to have you back, {{name}}!'
+	];
+	const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+
 	const selectSuggestionPrompt = async (p) => {
 		let text = p;
 
@@ -134,11 +143,21 @@
 					</div>
 				</div>
 
-				<div class=" text-3xl sm:text-4xl line-clamp-1" in:fade={{ duration: 100 }}>
+				<div
+					class="flex flex-row flex-wrap items-baseline gap-x-3 text-left"
+					in:fade={{ duration: 100 }}
+				>
+					<!-- greeting at the size and height where the model name used to be -->
+					<div class=" text-3xl sm:text-4xl line-clamp-1">
+						{$i18n.t(greeting, { name: $user?.name })}
+					</div>
+					<!-- model name 25% smaller (3xl/4xl x 0.75) -->
 					{#if models[selectedModelIdx]?.name}
-						{models[selectedModelIdx]?.name}
-					{:else}
-						{$i18n.t('Hello, {{name}}', { name: $user.name })}
+						<div
+							class=" text-[1.40625rem] sm:text-[1.6875rem] line-clamp-1 text-gray-600 dark:text-gray-300"
+						>
+							{models[selectedModelIdx]?.name}
+						</div>
 					{/if}
 				</div>
 			</div>

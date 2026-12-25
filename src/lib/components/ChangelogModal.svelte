@@ -83,7 +83,15 @@
 														? 'text-white bg-red-600'
 														: ''}  w-fit px-3 rounded-full my-2.5"
 									>
-										{section}
+										{section === 'added'
+											? $i18n.t('Added')
+											: section === 'fixed'
+												? $i18n.t('Fixed')
+												: section === 'changed'
+													? $i18n.t('Changed')
+													: section === 'removed'
+														? $i18n.t('Removed')
+														: section}
 									</div>
 
 									<div class="my-2.5 px-1.5">

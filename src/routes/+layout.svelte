@@ -221,7 +221,8 @@
 		// Initialize i18n even if we didn't get a backend config,
 		// so `/error` can show something that's not `undefined`.
 
-		initI18n();
+		// Pass the server default (es-ES) so the browser language never overrides it on first visit
+		initI18n(backendConfig?.default_locale);
 		if (!localStorage.locale) {
 			const languages = await getLanguages();
 			const browserLanguages = navigator.languages

@@ -104,50 +104,50 @@ if os.path.exists(f"{DATA_DIR}/config.json"):
 DEFAULT_CONFIG = {
     "version": 0,
     "ui": {
-        "default_locale": "",
+        # no "default_locale" here: it would override the DEFAULT_LOCALE env/default (es-ES)
         "prompt_suggestions": [
             {
                 "title": [
-                    "Help me study",
-                    "vocabulary for a college entrance exam",
+                    "Ayúdame a estudiar",
+                    "vocabulario para un examen de acceso",
                 ],
-                "content": "Help me study vocabulary: write a sentence for me to fill in the blank, and I'll try to pick the correct option.",
+                "content": "Ayúdame a estudiar vocabulario: escribe una frase con un hueco para que yo lo rellene e intentaré elegir la opción correcta.",
             },
             {
                 "title": [
-                    "Give me ideas",
-                    "for what to do with my kids' art",
+                    "Dame ideas",
+                    "sobre qué hacer con los dibujos de mis hijos",
                 ],
-                "content": "What are 5 creative things I could do with my kids' art? I don't want to throw them away, but it's also so much clutter.",
+                "content": "¿Qué 5 cosas creativas podría hacer con los dibujos de mis hijos? No quiero tirarlos, pero ocupan mucho espacio.",
             },
             {
-                "title": ["Tell me a fun fact", "about the Roman Empire"],
-                "content": "Tell me a random fun fact about the Roman Empire",
+                "title": ["Cuéntame una curiosidad", "sobre el Imperio romano"],
+                "content": "Cuéntame una curiosidad al azar sobre el Imperio romano.",
             },
             {
                 "title": [
-                    "Show me a code snippet",
-                    "of a website's sticky header",
+                    "Enséñame un fragmento de código",
+                    "de una cabecera fija para una web",
                 ],
-                "content": "Show me a code snippet of a website's sticky header in CSS and JavaScript.",
+                "content": "Enséñame un fragmento de código de una cabecera fija (sticky header) para una web, en CSS y JavaScript.",
             },
             {
                 "title": [
-                    "Explain options trading",
-                    "if I'm familiar with buying and selling stocks",
+                    "Explícame el trading de opciones",
+                    "si ya sé comprar y vender acciones",
                 ],
-                "content": "Explain options trading in simple terms if I'm familiar with buying and selling stocks.",
+                "content": "Explícame el trading de opciones de forma sencilla, sabiendo que ya conozco la compraventa de acciones.",
             },
             {
-                "title": ["Overcome procrastination", "give me tips"],
-                "content": "Could you start by asking me about instances when I procrastinate the most and then give me some suggestions to overcome it?",
+                "title": ["Vence la procrastinación", "dame consejos"],
+                "content": "¿Podrías empezar preguntándome en qué situaciones procrastino más y luego darme algunas sugerencias para superarlo?",
             },
             {
                 "title": [
-                    "Grammar check",
-                    "rewrite it for better readability ",
+                    "Revisa la gramática",
+                    "reescríbelo para que se lea mejor",
                 ],
-                "content": 'Check the following sentence for grammar and clarity: "[sentence]". Rewrite it for better readability while maintaining its original meaning.',
+                "content": 'Revisa la gramática y la claridad de esta frase: "[frase]". Reescríbela para que se lea mejor sin cambiar su significado.',
             },
         ],
     },
@@ -577,7 +577,7 @@ Path(CACHE_DIR).mkdir(parents=True, exist_ok=True)
 ENABLE_OLLAMA_API = PersistentConfig(
     "ENABLE_OLLAMA_API",
     "ollama.enable",
-    os.environ.get("ENABLE_OLLAMA_API", "True").lower() == "true",
+    os.environ.get("ENABLE_OLLAMA_API", "False").lower() == "true",
 )
 
 OLLAMA_API_BASE_URL = os.environ.get(
@@ -714,7 +714,7 @@ ENABLE_LOGIN_FORM = PersistentConfig(
 DEFAULT_LOCALE = PersistentConfig(
     "DEFAULT_LOCALE",
     "ui.default_locale",
-    os.environ.get("DEFAULT_LOCALE", ""),
+    os.environ.get("DEFAULT_LOCALE", "es-ES"),
 )
 
 DEFAULT_MODELS = PersistentConfig(
