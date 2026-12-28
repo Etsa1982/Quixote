@@ -51,7 +51,7 @@ jobs:
           docker exec ollama ollama pull qwen:0.5b-chat-v1.5-q2_K
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           browser: chrome
           wait-on: 'http://localhost:3000'
