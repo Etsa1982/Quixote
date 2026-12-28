@@ -24,7 +24,7 @@ jobs:
           node-version: '22' # Or specify any other version you want to use
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
 
       - name: Format Frontend
         run: npm run format

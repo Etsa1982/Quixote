@@ -7,18 +7,18 @@ It is designed to run fully on your own server, with the models served locally.
 
 ## Features
 
-- Chat with local models through Ollama or any OpenAI-compatible server (for example llama.cpp).
+- Chat with local models through any OpenAI-compatible server (for example llama.cpp).
 - User accounts with roles (admin, user, pending).
 - Document upload and retrieval (RAG), web search, voice input and output.
 - Interface translated into many languages.
 
 ## Running from source
 
-Requirements: Node.js 20+, Python 3.11, and a model server (Ollama or an OpenAI-compatible endpoint).
+Requirements: Node.js 26, Python 3.13, and an OpenAI-compatible model server (for example llama.cpp).
 
 ```bash
-# Frontend
-npm install
+# Frontend (exact versions from package-lock.json, without running package install scripts)
+npm ci --ignore-scripts
 npm run build
 
 # Backend
